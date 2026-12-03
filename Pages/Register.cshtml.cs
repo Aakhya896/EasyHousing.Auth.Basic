@@ -26,7 +26,8 @@ public class RegisterModel : PageModel
     {
         Name = Name,
         Email = Email,
-        Password = Password
+        Password = Password,
+        Role = "User",
     };
 
     ExcelHelper.SaveUser(user);

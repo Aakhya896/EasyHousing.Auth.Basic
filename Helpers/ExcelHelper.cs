@@ -18,7 +18,11 @@ public static class ExcelHelper
 
             sheet.Cell(1, 1).Value = "Name";
             sheet.Cell(1, 2).Value = "Email";
+
             sheet.Cell(1, 3).Value = "Password";
+
+            sheet.Cell(1, 4).Value = "Role";
+
 
             workbook.SaveAs(FileName);
         }
@@ -43,6 +47,9 @@ public static class ExcelHelper
 
         sheet.Cell(lastRow + 1, 3)
              .Value = user.Password;
+        sheet.Cell(lastRow + 1, 4)
+.Value = user.Role;
+
 
         workbook.Save();
     }
@@ -51,36 +58,59 @@ public static class ExcelHelper
     public static bool ValidateUser(
     string email,
     string password)
+    {
+        using var workbook =
+            new XLWorkbook(FileName);
+
+        var sheet =
+            workbook.Worksheet("Users");
+
+        var rows =
+            sheet.RowsUsed().Skip(1);
+
+        foreach (var row in rows)
+        {
+            string storedEmail =
+                row.Cell(2).GetString().Trim();
+
+            string storedPassword =
+                row.Cell(3).GetString().Trim();
+
+            if (
+                storedEmail.Equals(
+                    email.Trim(),
+                    StringComparison.OrdinalIgnoreCase)
+                &&
+                storedPassword == password.Trim()
+               )
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+public static string GetUserRole(string email)
 {
-    using var workbook =
-        new XLWorkbook(FileName);
+    using var workbook = new XLWorkbook(FileName);
 
-    var sheet =
-        workbook.Worksheet("Users");
+    var sheet = workbook.Worksheet("Users");
 
-    var rows =
-        sheet.RowsUsed().Skip(1);
+    var rows = sheet.RowsUsed().Skip(1);
 
     foreach (var row in rows)
     {
-        string storedEmail =
-            row.Cell(2).GetString().Trim();
+        string storedEmail = row.Cell(2).GetString().Trim();
 
-        string storedPassword =
-            row.Cell(3).GetString().Trim();
-
-        if (
-            storedEmail.Equals(
+        if (storedEmail.Equals(
                 email.Trim(),
-                StringComparison.OrdinalIgnoreCase)
-            &&
-            storedPassword == password.Trim()
-           )
+                StringComparison.OrdinalIgnoreCase))
         {
-            return true;
+            return row.Cell(4).GetString();
         }
     }
 
-    return false;
+    return "User";
 }
 }
