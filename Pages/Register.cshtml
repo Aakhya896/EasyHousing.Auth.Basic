@@ -1,0 +1,33 @@
+@page
+@model RegisterModel
+
+<h1>Register</h1>
+
+<form method="post">
+
+    <label>Name</label><br />
+
+    <input asp-for="Name" />
+
+    <br /><br />
+
+    <label>Email</label><br />
+
+    <input asp-for="Email" />
+
+    <br /><br />
+
+    <label>Password</label><br />
+
+    <input asp-for="Password"
+           type="password" />
+
+    <br /><br />
+
+    <button type="submit">
+        Register
+    </button>
+
+</form>
+
+<p>@Model.Message</p>

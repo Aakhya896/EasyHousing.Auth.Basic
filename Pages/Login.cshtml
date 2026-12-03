@@ -1,0 +1,27 @@
+@page
+@model LoginModel
+
+<h1>Login</h1>
+
+<form method="post">
+
+    <label>Email</label>
+    <br />
+    <input asp-for="Email" />
+
+    <br /><br />
+
+    <label>Password</label>
+    <br />
+    <input asp-for="Password"
+           type="password" />
+
+    <br /><br />
+
+    <button type="submit">
+        Login
+    </button>
+
+</form>
+
+<h3>@Model.Message</h3>
